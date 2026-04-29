@@ -42,6 +42,9 @@ final class EPUBDeobfuscator {
         }
 
         let key = algorithm.key(for: publicationId)
+        guard !key.isEmpty else {
+            return resource
+        }
         return EPUBDeobfuscatingResource(resource: resource, algorithm: algorithm, key: key)
     }
 
